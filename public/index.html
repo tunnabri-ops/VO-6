@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VO-6 — Text-to-Speech Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>VO-6</h1>
+  <p>Turn any script into speech with the voices already on your device. No account, no model download.</p>
+</header>
+<main>
+  <section class="editor">
+    <label for="script">Script</label>
+    <textarea id="script" rows="12" placeholder="Paste your script here. Directions like [pause=600ms] [rate=1.2] [profile=calm] work inline.">Welcome to VO-6. [pause=500ms] Paste any script, pick a voice profile, and press play. Numbers like 42 and prices like $19.99 are read the way a person would say them.</textarea>
+    <div class="row">
+      <label>Import .txt <input type="file" id="import" accept=".txt,.md"></label>
+      <span id="stats" class="muted"></span>
+    </div>
+    <ul id="warnings" class="warnings"></ul>
+  </section>
+  <section class="controls">
+    <label>Voice <select id="voice"></select></label>
+    <label>Profile <select id="profile"></select></label>
+    <label>Rate <input type="range" id="rate" min="0.5" max="2" step="0.05" value="0.95"> <span id="rateVal"></span></label>
+    <label>Pitch <input type="range" id="pitch" min="0.5" max="2" step="0.05" value="1"> <span id="pitchVal"></span></label>
+    <div class="row buttons">
+      <button id="play">▶ Play</button>
+      <button id="pause" disabled>Pause</button>
+      <button id="stop" disabled>Stop</button>
+    </div>
+    <div class="row buttons">
+      <button id="downloadSsml">Download SSML</button>
+      <button id="downloadSrt">Download SRT</button>
+    </div>
+    <p class="muted">Voices come from your browser/OS — quality and languages vary by device. VO-6 prepares the script; it does not clone voices or render audio files.</p>
+  </section>
+  <section class="queue">
+    <h2>Utterance queue</h2>
+    <ol id="queue"></ol>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
