@@ -1,0 +1,4 @@
+[profile=narrator] Welcome to VO-6, the script studio for text-to-speech.
+[pause=600ms] Numbers like 42, prices like $19.99, and dates like the 1st of May are read the way a person would say them.
+[rate=1.15] This part is read a little faster, the way an announcer might.
+[profile=calm] And this part slows right down. [pause=1s] Breathe in. [pause=1s] Breathe out.
