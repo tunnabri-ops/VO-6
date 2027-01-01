@@ -166,6 +166,12 @@ function test(name, fn) {
     } finally { server.close(); }
   });
 
+  await test('SSML keeps a trailing pause direction', () => {
+    const ssml = tts.toSSML('Hello. [pause=2s]');
+    assert.ok(ssml.includes('<break time="2000ms"/>'), ssml);
+    assert.ok(ssml.indexOf('Hello.') < ssml.indexOf('<break'), ssml);
+  });
+
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exitCode = failed ? 1 : 0;
 })();

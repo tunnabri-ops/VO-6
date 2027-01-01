@@ -269,7 +269,8 @@ function toSSML(text, { profile = 'narrator', lang } = {}) {
     const breakTag = seg.pauseBeforeMs ? `<break time="${Math.round(seg.pauseBeforeMs)}ms"/>` : '';
     const voiceOpen = seg.voice ? `<voice name="${escapeXml(seg.voice)}">` : '';
     const voiceClose = seg.voice ? '</voice>' : '';
-    return `${breakTag}${voiceOpen}<prosody rate="${rate}%" pitch="${pitch >= 0 ? '+' : ''}${pitch}%">${escapeXml(normalizeText(seg.text))}</prosody>${voiceClose}`;
+    const breakAfter = seg.pauseAfterMs ? `<break time="${Math.round(seg.pauseAfterMs)}ms"/>` : '';
+    return `${breakTag}${voiceOpen}<prosody rate="${rate}%" pitch="${pitch >= 0 ? '+' : ''}${pitch}%">${escapeXml(normalizeText(seg.text))}</prosody>${voiceClose}${breakAfter}`;
   }).join('\n  ');
   return `<speak version="1.1" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${language}">\n  ${body}\n</speak>\n`;
 }
