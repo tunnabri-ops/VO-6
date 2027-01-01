@@ -7,7 +7,7 @@ Modern TTS models are impressive, but they need a GPU, a multi-gigabyte download
 ## What it does
 
 - **Speaks your script in the browser** using `speechSynthesis`, with a live utterance queue that highlights the line being read, plus play / pause / resume / stop.
-- **Normalises text the way a person reads it** — `42` → "forty-two", `$19.99` → "nineteen point nine nine dollars", `50%` → "fifty percent", `1st` → "first", `Dr.` → "Doctor", URLs shortened to their host, emoji dropped.
+- **Normalises text the way a person reads it** — `42` → "forty-two", `$19.99` → "nineteen point nine nine dollars", `50%` → "fifty percent", `1st` → "first", `3:30 pm` → "three thirty p m", `Dr.` → "Doctor", URLs shortened to their host, emoji dropped.
 - **Inline direction markup** anywhere in the script:
   - `[pause=600ms]` / `[pause=2s]` — silence between lines
   - `[rate=1.2]`, `[pitch=0.9]` — speed and pitch from that point on

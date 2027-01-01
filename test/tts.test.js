@@ -179,6 +179,13 @@ function test(name, fn) {
     assert.strictEqual(tts.normalizeText('2000000000 people'), 'two billion people');
   });
 
+  await test('clock times are spoken, ratios are left alone', () => {
+    assert.strictEqual(tts.normalizeText('Meet at 3:30 pm'), 'Meet at three thirty p m');
+    assert.strictEqual(tts.normalizeText('at 9:05'), 'at nine oh five');
+    assert.strictEqual(tts.normalizeText('at 12:00 am'), "at twelve o'clock a m");
+    assert.strictEqual(tts.normalizeText('score 25:99'), 'score twenty-five:ninety-nine');
+  });
+
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exitCode = failed ? 1 : 0;
 })();

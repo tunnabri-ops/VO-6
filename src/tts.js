@@ -66,6 +66,19 @@ function normalizeText(text) {
   // URLs and emails: speak the host / local part, not every slash.
   t = t.replace(/https?:\/\/([^\s/]+)(?:\/\S*)?/gi, (_, host) => host.replace(/^www\./, ''));
   t = t.replace(/([\w.+-]+)@([\w-]+(?:\.[\w-]+)+)/g, '$1 at $2');
+  // Clock times before bare numbers, or the colon is read aloud.
+  t = t.replace(/\b(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap]m)?\b/gi, (m, h, min, sec, ampm) => {
+    const hour = Number(h), minute = Number(min);
+    if (hour > 23 || minute > 59 || (sec && Number(sec) > 59)) return m;
+    if (ampm && (hour < 1 || hour > 12)) return m;
+    let spoken = intToWords(hour);
+    if (minute === 0) spoken += " o'clock";
+    else if (minute < 10) spoken += ' oh ' + intToWords(minute);
+    else spoken += ' ' + intToWords(minute);
+    if (sec && Number(sec)) spoken += ' and ' + intToWords(Number(sec)) + ' seconds';
+    if (ampm) spoken += ' ' + ampm.toLowerCase().split('').join(' ');
+    return spoken;
+  });
   // Currency and percent before bare numbers.
   const money = (n, one, many) => numberToWords(n) + ' ' + (parseFloat(n.replace(/,/g, '')) === 1 ? one : many);
   t = t.replace(/\$([\d,]+(?:\.\d+)?)/g, (_, n) => money(n, 'dollar', 'dollars'));
