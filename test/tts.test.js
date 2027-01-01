@@ -172,6 +172,13 @@ function test(name, fn) {
     assert.ok(ssml.indexOf('Hello.') < ssml.indexOf('<break'), ssml);
   });
 
+  await test('singular currency, negatives and billions read naturally', () => {
+    assert.strictEqual(tts.normalizeText('It costs $1'), 'It costs one dollar');
+    assert.strictEqual(tts.normalizeText('only \u20ac1 and \u00a32'), 'only one euro and two pounds');
+    assert.strictEqual(tts.normalizeText('-5 degrees'), 'minus five degrees');
+    assert.strictEqual(tts.normalizeText('2000000000 people'), 'two billion people');
+  });
+
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exitCode = failed ? 1 : 0;
 })();

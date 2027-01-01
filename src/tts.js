@@ -34,6 +34,7 @@ function intToWords(n) {
   if (n < 1000) return ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + intToWords(n % 100) : '');
   if (n < 1000000) return intToWords(Math.floor(n / 1000)) + ' thousand' + (n % 1000 ? ' ' + intToWords(n % 1000) : '');
   if (n < 1000000000) return intToWords(Math.floor(n / 1000000)) + ' million' + (n % 1000000 ? ' ' + intToWords(n % 1000000) : '');
+  if (n < 1000000000000) return intToWords(Math.floor(n / 1000000000)) + ' billion' + (n % 1000000000 ? ' ' + intToWords(n % 1000000000) : '');
   return String(n);
 }
 
@@ -66,11 +67,14 @@ function normalizeText(text) {
   t = t.replace(/https?:\/\/([^\s/]+)(?:\/\S*)?/gi, (_, host) => host.replace(/^www\./, ''));
   t = t.replace(/([\w.+-]+)@([\w-]+(?:\.[\w-]+)+)/g, '$1 at $2');
   // Currency and percent before bare numbers.
-  t = t.replace(/\$([\d,]+(?:\.\d+)?)/g, (_, n) => numberToWords(n) + ' dollars');
-  t = t.replace(/€([\d,]+(?:\.\d+)?)/g, (_, n) => numberToWords(n) + ' euros');
-  t = t.replace(/£([\d,]+(?:\.\d+)?)/g, (_, n) => numberToWords(n) + ' pounds');
+  const money = (n, one, many) => numberToWords(n) + ' ' + (parseFloat(n.replace(/,/g, '')) === 1 ? one : many);
+  t = t.replace(/\$([\d,]+(?:\.\d+)?)/g, (_, n) => money(n, 'dollar', 'dollars'));
+  t = t.replace(/€([\d,]+(?:\.\d+)?)/g, (_, n) => money(n, 'euro', 'euros'));
+  t = t.replace(/£([\d,]+(?:\.\d+)?)/g, (_, n) => money(n, 'pound', 'pounds'));
   t = t.replace(/([\d,]+(?:\.\d+)?)\s*%/g, (_, n) => numberToWords(n) + ' percent');
   t = t.replace(/\b(\d{1,3})(?:st|nd|rd|th)\b/gi, (_, n) => ordinalToWords(parseInt(n, 10)));
+  // A leading minus is part of the number, not punctuation: "-5 degrees".
+  t = t.replace(/(?<![\w])-([\d,]+(?:\.\d+)?)/g, (_, n) => 'minus ' + numberToWords(n));
   t = t.replace(/\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|\b\d+\.\d+\b|\b\d+\b/g, m => numberToWords(m));
   for (const [re, rep] of ABBREVIATIONS) t = t.replace(re, rep);
   t = t.replace(/&/g, ' and ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ');
